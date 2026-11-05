@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { applyHref, linkTo, nav } from "@/content/site";
+import { applyHref, applyTarget, linkTo, nav } from "@/content/site";
 import { useScrolled } from "./useScrolled";
 
 export function SiteHeader() {
@@ -72,6 +72,7 @@ export function SiteHeader() {
         <div className="flex items-center gap-2.5 justify-self-end">
           <Link
             href={linkTo(applyHref)}
+            {...applyTarget}
             className="flex items-center gap-2 whitespace-nowrap rounded-full bg-ink px-[18px] py-2.5 text-xs font-semibold tracking-[0.04em] text-white transition-[background,gap] duration-300 hover:gap-3 hover:bg-brand-red"
           >
             <span className="hidden min-[480px]:inline">Programa Başvur</span>

@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import { Eyebrow, HeroBackdrop, heroRise } from "@/components/site/PageHero";
 import { external, partners as partnerInfo, type PartnerKey } from "@/content/site";
 
 /* Claude Design: "Biz Kimiz" */
 
-export const metadata: Metadata = {
-  title: "Biz Kimiz",
-  description:
-    "Türkiye Girişimcilik Vakfı ve TSKB: Venture Builder programının arkasındaki güçlü iş birliği.",
-};
+export const metadata: Metadata = pageMetadata(
+  "/biz-kimiz",
+  "Biz Kimiz",
+  "Türkiye Girişimcilik Vakfı ve TSKB: Venture Builder programının arkasındaki güçlü iş birliği.",
+);
+
 
 // 3. eleman: kart tıklanınca gidilecek kurum (yoksa tıklanmaz)
 const reasons: [string, string, PartnerKey | null][] = [

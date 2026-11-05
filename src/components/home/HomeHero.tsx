@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { memo, useEffect, useRef, type CSSProperties } from "react";
-import { home, linkTo } from "@/content/site";
+import { external, home, linkTo } from "@/content/site";
 import { useScrolled } from "@/components/site/useScrolled";
 
 const { hero } = home;
@@ -110,6 +110,7 @@ function TrackTab({
   return (
     <Link
       href={linkTo(href)}
+      {...(href.startsWith("http") ? external : {})}
       className={`anim-rise group absolute bottom-[34px] flex max-w-[calc(50%-56px)] flex-col gap-2 text-ink ${
         left ? "left-[clamp(20px,5vw,64px)] items-start text-left" : "right-[clamp(20px,5vw,64px)] items-end text-right"
       }`}

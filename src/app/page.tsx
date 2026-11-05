@@ -2,7 +2,7 @@ import Image from "next/image";
 import { Accordion } from "@/components/home/Accordion";
 import { FocusAreas } from "@/components/home/FocusAreas";
 import { HomeHero } from "@/components/home/HomeHero";
-import { external, home, partners } from "@/content/site";
+import { external, home, partners, siteDescription, siteName, siteUrl } from "@/content/site";
 
 /* Claude Design: "TSKB co-venture v3" — Anasayfa */
 
@@ -14,9 +14,42 @@ const h2Mid =
 const lead = "m-0 max-w-[520px] text-pretty text-[clamp(15px,1.2vw,16px)] leading-[1.75] text-body";
 const card = "rounded-2xl bg-white shadow-[0_24px_60px_rgba(17,17,17,0.08)]";
 
+/** Arama motorları için yapılandırılmış veri (schema.org) */
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${siteUrl}/#org`,
+      name: siteName,
+      alternateName: "co-venture",
+      url: siteUrl,
+      logo: `${siteUrl}/icons/icon-512.png`,
+      description: siteDescription,
+      parentOrganization: [partners.tskb, partners.gv].map((p) => ({
+        "@type": "Organization",
+        name: p.fullName,
+        url: p.url,
+      })),
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl}/#website`,
+      name: siteName,
+      url: siteUrl,
+      inLanguage: "tr-TR",
+      publisher: { "@id": `${siteUrl}/#org` },
+    },
+  ],
+};
+
 export default function Home() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+      />
       <HomeHero />
 
       {/* Venture Builder Nedir? */}

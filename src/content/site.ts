@@ -14,6 +14,23 @@ export const nav: NavItem[] = [
   { href: "/biz-kimiz", label: "Biz Kimiz", ready: true },
 ];
 
+/**
+ * Sitenin yayındaki adresi — canonical, sitemap, robots ve Open Graph linkleri buradan üretilir.
+ * Build sırasında NEXT_PUBLIC_SITE_URL ile değiştirilebilir. Özel alan adı bağlanınca güncelleyin.
+ */
+export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://coventure.tskb.com.tr").replace(/\/$/, "");
+
+export const siteName = "TSKB co-venture";
+/** Sosyal medya paylaşım görseli (1200×630) */
+export const ogImage = {
+  url: "/og.jpg",
+  width: 1200,
+  height: 630,
+  alt: "TSKB co-venture · Venture Builder — Bugünün hedeflerini yarının girişimlerine dönüştürüyoruz.",
+};
+export const siteDescription =
+  "TSKB ve Türkiye Girişimcilik Vakfı'nın Venture Builder programı: iklim, sağlık, eğitim ve afet teknolojilerinde fikirden pazara kadar girişimlerle birlikte inşa ediyoruz.";
+
 /** Menüde görünmeyen ama var olan sayfalar (linkTo bunları da hazır sayar) */
 const hiddenRoutes = ["/basvur"];
 
@@ -25,9 +42,6 @@ export function linkTo(href: string): string {
   return item && !item.ready ? "#" : href;
 }
 
-/** "Programa Başvur" butonlarının gittiği sayfa */
-export const applyHref = "/basvur";
-
 /**
  * /basvur sayfası.
  * - open: false → "yeni dönemde haber ver" formuna (notifyFormUrl) giden buton.
@@ -35,10 +49,20 @@ export const applyHref = "/basvur";
  * Formlar sitenin dışında (Google Form / Typeform vb.); yeni sekmede açılır.
  */
 export const application = {
-  open: false,
-  formUrl: null as string | null,
-  notifyFormUrl: null as string | null,
+  open: true,
+  formUrl: "https://docs.google.com/forms/d/e/1FAIpQLScmKb7Q0aBMXsIf2Ehow8xI_pA2a40flS_Xzesulg19yhk8nQ/viewform" as string | null,
+  notifyFormUrl: "https://docs.google.com/forms/d/e/1FAIpQLScmKb7Q0aBMXsIf2Ehow8xI_pA2a40flS_Xzesulg19yhk8nQ/viewform" as string | null,
 };
+
+/**
+ * "Programa Başvur" butonlarının hedefi: başvurular açıkken doğrudan başvuru formu
+ * (yeni sekmede), kapalıyken /basvur sayfası ("yeni dönemi ilk siz duyun").
+ */
+export const applyHref = application.open && application.formUrl ? application.formUrl : "/basvur";
+export const applyIsExternal = applyHref.startsWith("http");
+export const applyTarget = applyIsExternal
+  ? ({ target: "_blank", rel: "noopener noreferrer" } as const)
+  : {};
 
 /** Program partnerleri — logoları ve kartları tıklanınca kurumların sitesine gider (yeni sekme) */
 export const partners = {
@@ -82,12 +106,12 @@ export const home = {
       {
         num: "01 — FİKİR AŞAMASI",
         label: "Fikir aşaması için başvur",
-        href: "/basvur?asama=fikir",
+        href: applyHref,
       },
       {
         num: "02 — İLERİ AŞAMA",
         label: "İleri aşama girişim olarak başvur",
-        href: "/basvur?asama=ileri",
+        href: applyHref,
       },
     ],
   },

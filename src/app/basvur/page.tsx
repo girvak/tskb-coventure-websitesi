@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { Eyebrow, HeroBackdrop, heroRise } from "@/components/site/PageHero";
@@ -9,11 +10,12 @@ import { application, external } from "@/content/site";
    bağlı, altta forma giden buton. Kartın arkasında anasayfadaki gibi kırmızı panel.
    Formun kendisi sitenin dışında (application.notifyFormUrl / formUrl). */
 
-export const metadata: Metadata = {
-  title: "Başvur",
-  description:
-    "Venture Builder'ın yeni dönemi açıldığında ilk siz duyun. Kısa formu doldurun, başvurular başladığında size haber verelim.",
-};
+export const metadata: Metadata = pageMetadata(
+  "/basvur",
+  "Başvur",
+  "TSKB co-venture Venture Builder programına başvurun: kısa başvuru formunu doldurun, ekibimiz değerlendirip sizinle iletişime geçsin.",
+);
+
 
 const closedSteps = [
   ["file-pen-line", "Kısa formu doldurun", "Adınız, e-postanız ve birkaç cümleyle ekibiniz. Bir dakikanızı almaz."],

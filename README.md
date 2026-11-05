@@ -35,4 +35,12 @@ npm run deploy       # build + yayın (wrangler deploy)
 | Renk ve font token'ları | `src/app/globals.css` |
 
 **Başvuru dönemi:** `src/content/site.ts` → `application`
-- Kapalıyken `notifyFormUrl` (haber ver formu), açılınca `open: true` + `formUrl`.
+- `open: true` + `formUrl` → tüm "Programa Başvur" butonları doğrudan başvuru formunu (yeni sekme) açar.
+- `open: false` → butonlar /basvur sayfasına gider, oradaki buton `notifyFormUrl` (haber ver formu) açar.
+
+## SEO
+
+- Site adresi: `src/content/site.ts` → `siteUrl` (ya da build sırasında `NEXT_PUBLIC_SITE_URL`).
+  Canonical, `sitemap.xml`, `robots.txt` ve Open Graph linkleri buradan üretilir.
+- Paylaşım görseli: `public/og.jpg` (1200×630). Sayfa başlık/açıklamaları: `src/lib/seo.ts` + her sayfanın `metadata`'sı.
+- Anasayfada schema.org Organization / WebSite JSON-LD bulunur.

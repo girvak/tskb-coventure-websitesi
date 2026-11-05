@@ -1,18 +1,20 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import { ApplySteps } from "@/components/apply/ApplySteps";
 import { Eyebrow, HeroBackdrop, heroRise } from "@/components/site/PageHero";
 import Link from "next/link";
-import { applyHref } from "@/content/site";
+import { applyHref, applyTarget } from "@/content/site";
 
 /* Claude Design: "Basvuru Sureci" */
 
-export const metadata: Metadata = {
-  title: "Başvuru Süreci",
-  description:
-    "İklim, sağlık, eğitim ve afet teknolojilerinde çözüm üreten en az iki kişilik ekipleri Venture Builder yolculuğuna davet ediyoruz.",
-};
+export const metadata: Metadata = pageMetadata(
+  "/basvuru-sureci",
+  "Başvuru Süreci",
+  "İklim, sağlık, eğitim ve afet teknolojilerinde çözüm üreten en az iki kişilik ekipleri Venture Builder yolculuğuna davet ediyoruz.",
+);
+
 
 const priorities = [
   ["smile", "Kadın Kurucusu Olan Girişimler", "Kadın kurucusu veya yöneticisi bulunan ekipler."],
@@ -138,6 +140,7 @@ export default function BasvuruSureciPage() {
           <Link
             id="basvuru"
             href={applyHref}
+            {...applyTarget}
             className="relative flex items-center gap-2.5 whitespace-nowrap rounded-full bg-white px-6 py-3.5 text-[13px] font-bold tracking-[0.04em] text-ink transition-[background,color,gap] duration-300 hover:gap-3.5 hover:bg-brand-red hover:text-white"
           >
             Programa Başvur<span aria-hidden>→</span>

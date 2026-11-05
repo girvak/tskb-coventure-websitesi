@@ -4,6 +4,7 @@ import { BackToTop } from "@/components/site/BackToTop";
 import { RevealObserver } from "@/components/site/RevealObserver";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
+import { ogImage, siteDescription, siteName, siteUrl } from "@/content/site";
 import "./globals.css";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -21,17 +22,55 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   // Sekmede: anasayfa "co-venture", diğer sayfalar "Girişimler | co-venture"
   title: {
     default: "co-venture",
     template: "%s | co-venture",
   },
+  description: siteDescription,
   applicationName: "co-venture",
+  keywords: [
+    "TSKB",
+    "co-venture",
+    "Venture Builder",
+    "Türkiye Girişimcilik Vakfı",
+    "girişim",
+    "startup",
+    "iklim teknolojileri",
+    "sağlık teknolojileri",
+    "eğitim teknolojileri",
+    "afet teknolojileri",
+    "girişimcilik programı",
+  ],
+  authors: [{ name: siteName, url: siteUrl }],
+  creator: siteName,
+  publisher: "Türkiye Sınai Kalkınma Bankası",
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "tr_TR",
+    url: "/",
+    siteName,
+    title: "TSKB co-venture · Venture Builder",
+    description: siteDescription,
+    images: [ogImage],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "TSKB co-venture · Venture Builder",
+    description: siteDescription,
+    images: [ogImage],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
+  },
+  formatDetection: { telephone: false, email: false, address: false },
   // Statik export için dosya olarak: public/manifest.webmanifest
   manifest: "/manifest.webmanifest",
   appleWebApp: { title: "co-venture" },
-  description:
-    "Bugünün hedeflerini yarının girişimlerine birlikte dönüştürüyoruz. İklim, sağlık, eğitim ve afet teknolojilerinde Venture Builder programı.",
 };
 
 export const viewport: Viewport = {

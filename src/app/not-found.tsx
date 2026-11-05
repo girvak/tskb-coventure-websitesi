@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Eyebrow, HeroBackdrop, heroRise } from "@/components/site/PageHero";
-import { applyHref, nav } from "@/content/site";
+import { applyHref, applyTarget, nav } from "@/content/site";
 
 /* 404 — tasarımda yok; sitenin hero dilinden türetildi (blob + nokta ızgarası,
    kırmızı eyebrow, yükselen giriş animasyonu). Ortadaki "0" odak alanı ikonlarındaki
@@ -64,6 +64,7 @@ export default function NotFound() {
         </Link>
         <Link
           href={applyHref}
+          {...applyTarget}
           className={`${pill} border border-ink/15 bg-white/80 text-ink hover:border-brand-red hover:text-brand-red`}
         >
           Programa Başvur<span aria-hidden>→</span>
