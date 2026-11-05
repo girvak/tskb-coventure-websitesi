@@ -1,0 +1,23 @@
+---
+description: TSKB co-venture — Claude Design "TSKB co-venture v3" renk paleti (değiştirme)
+globs: src/**/*
+alwaysApply: true
+---
+
+# TSKB co-venture renk paleti
+
+Kaynak: Claude Design projesi "TSKB co-venture v3". Yalnızca aşağıdaki değerleri kullan.
+
+| Rol | Tailwind | Hex |
+|-----|----------|-----|
+| Marka kırmızısı | `brand-red` | `#C8102E` |
+| Kırmızı hover | `brand-red-hover` | `#9E0C24` |
+| Başlık / buton (mürekkep) | `ink` | `#111111` |
+| Gövde metni | `body` | `#555555` |
+| İkincil metin | `muted` | `#666666` |
+| Soluk metin | `subtle` | `#999999` |
+| Bölüm zemini | `surface` | `#F8F8F8` |
+| Footer zemini | `footer` | `#F6F6F6` |
+| Arka plan | `white` | `#FFFFFF` |
+
+Token tanımı: `src/app/globals.css` içindeki `@theme` ve `:root`.
