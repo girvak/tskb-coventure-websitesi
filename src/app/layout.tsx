@@ -27,6 +27,8 @@ export const metadata: Metadata = {
     template: "%s | co-venture",
   },
   applicationName: "co-venture",
+  // Statik export için dosya olarak: public/manifest.webmanifest
+  manifest: "/manifest.webmanifest",
   appleWebApp: { title: "co-venture" },
   description:
     "Bugünün hedeflerini yarının girişimlerine birlikte dönüştürüyoruz. İklim, sağlık, eğitim ve afet teknolojilerinde Venture Builder programı.",

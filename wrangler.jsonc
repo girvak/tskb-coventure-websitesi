@@ -1,0 +1,15 @@
+{
+  // Cloudflare Workers — statik site (Next.js `output: "export"` → out/)
+  // Yerel önizleme: npm run preview   |   Yayın: npm run deploy
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tskb-coventure",
+  "compatibility_date": "2026-10-22",
+  "assets": {
+    "directory": "./out",
+    // /girisimler → girisimler.html; sonda / olan adresler de çalışır
+    "html_handling": "auto-trailing-slash",
+    // Bulunamayan sayfalarda Next'in ürettiği 404.html (404 durum koduyla)
+    "not_found_handling": "404-page"
+  },
+  "observability": { "enabled": true }
+}

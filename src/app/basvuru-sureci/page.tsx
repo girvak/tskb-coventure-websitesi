@@ -57,7 +57,7 @@ export default function BasvuruSureciPage() {
             <div className="absolute left-1/2 top-1/2 aspect-square w-[90%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,#fff_45%,rgba(255,255,255,0)_70%)]" />
             <div className="relative aspect-[940/970] w-[min(100%,560px,66vh)]">
               <Image
-                src="/assets/ill-basvuru-hero.png"
+                src="/assets/ill-basvuru-hero.webp"
                 alt="Tablete birlikte bakan iki girişimci"
                 fill
                 priority
@@ -78,7 +78,7 @@ export default function BasvuruSureciPage() {
           <div data-reveal className="sticky top-[110px] flex justify-center">
             <div className="relative aspect-[1000/1015] w-[min(100%,500px,64vh)]">
               <Image
-                src="/assets/ill-basvuru-adimlar.png"
+                src="/assets/ill-basvuru-adimlar.webp"
                 alt="Kontrol listesi önünde çak yapan iki girişimci"
                 fill
                 sizes="(min-width: 900px) 500px, 90vw"

@@ -1,36 +1,38 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TSKB co-venture web sitesi
 
-## Getting Started
+TSKB × Girişimcilik Vakfı Venture Builder programının sitesi. Next.js 16 ile yazıldı,
+**statik olarak export edilip Cloudflare Workers üzerinde** yayınlanır.
 
-First, run the development server:
+## Geliştirme
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev          # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Cloudflare Workers
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Site tamamen statiktir: `next build` tüm sayfaları `out/` klasörüne HTML olarak üretir,
+Worker bu dosyaları "static assets" olarak sunar (`wrangler.jsonc`). Sunucu kodu yoktur.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run preview      # build + Workers çalışma ortamında yerel önizleme (wrangler dev)
+npx wrangler login   # ilk seferde Cloudflare hesabına giriş
+npm run deploy       # build + yayın (wrangler deploy)
+```
 
-## Learn More
+- Bulunamayan sayfalarda `out/404.html` 404 koduyla döner.
+- Önbellek ve güvenlik başlıkları: `public/_headers`.
+- Statik export kısıtları: Server Actions, Request'e bağlı Route Handler'lar, `redirects` /
+  `headers` ve Next görsel optimizasyonu kullanılamaz (görseller `public/` altında hazır boyutta).
 
-To learn more about Next.js, take a look at the following resources:
+## İçerik nerede?
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Ne | Dosya |
+| --- | --- |
+| Menü, metinler, partner linkleri, başvuru durumu | `src/content/site.ts` |
+| Girişimler (27) ve kurucular | `src/content/ventures.ts` + `public/ventures/` |
+| Renk ve font token'ları | `src/app/globals.css` |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**Başvuru dönemi:** `src/content/site.ts` → `application`
+- Kapalıyken `notifyFormUrl` (haber ver formu), açılınca `open: true` + `formUrl`.
