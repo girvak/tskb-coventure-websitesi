@@ -44,7 +44,7 @@ export const ventures: Venture[] = [
         "name": "Kamil Koray Eryılmaz",
         "role": "Kurucu",
         "linkedin": "https://www.linkedin.com/in/kamil-koray-eryilmaz/",
-        "photo": null
+        "photo": "/ventures/accurate-agriculture-industries-founder-1.webp"
       }
     ]
   },
@@ -757,7 +757,7 @@ export const ventures: Venture[] = [
       {
         "name": "Ahmet Uysal",
         "role": "Kurucu",
-        "linkedin": null,
+        "linkedin": "https://www.linkedin.com/in/ahmet-uysal/",
         "photo": "/ventures/teachfluence-founder-1.webp"
       }
     ]
@@ -766,7 +766,7 @@ export const ventures: Venture[] = [
     "slug": "veriart",
     "name": "VeriArt",
     "summary": "Yaratıcı sektörlerin AI ile uyumlu ve güvenli üretim yapmasına destek olur, AI ile üretilen içeriklerin doğrulanabilirliğini ve telif haklarını korumayı hedefleyen teknolojiler geliştirir.",
-    "website": null,
+    "website": "https://www.veriart.biz/",
     "focus": [
       "Eğitim"
     ],
