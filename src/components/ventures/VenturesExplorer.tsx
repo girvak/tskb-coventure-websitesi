@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
 import { Eyebrow, HeroBackdrop, heroRise } from "@/components/site/PageHero";
 import { focusAreas, ventures, type FocusArea, type Founder, type Venture } from "@/content/ventures";
 
@@ -39,6 +39,22 @@ const sinceScroll = (t: number) => performance.now() - t;
 const reduceMotion = () =>
   typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+/* Her ziyarette girişimler rastgele sırayla gelsin. Statik HTML orijinal sırayla üretilir;
+   tarayıcıda (hydration sonrası) sayfa yüklemesi başına bir kez karıştırılmış sıra kullanılır. */
+let shuffled: Venture[] | null = null;
+const getShuffled = () => {
+  if (!shuffled) {
+    const a = [...ventures];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    shuffled = a;
+  }
+  return shuffled;
+};
+const noSubscribe = () => () => {};
+
 export function VenturesExplorer() {
   const [filter, setFilter] = useState<Filter>("Tümü");
   const [q, setQ] = useState("");
@@ -48,15 +64,16 @@ export function VenturesExplorer() {
   const [prog, setProg] = useState(0);
   const [narrow, setNarrow] = useState(false);
   const [lb, setLb] = useState<Lightbox | null>(null);
+  const order = useSyncExternalStore(noSubscribe, getShuffled, () => ventures);
 
   const list = useMemo(() => {
     const needle = q.trim().toLocaleLowerCase("tr");
-    return ventures.filter(
+    return order.filter(
       (v) =>
         (filter === "Tümü" || v.focus.includes(filter)) &&
         (!needle || v.name.toLocaleLowerCase("tr").includes(needle)),
     );
-  }, [filter, q]);
+  }, [filter, q, order]);
   const act = Math.min(active, Math.max(0, list.length - 1));
   const current = list[act];
 

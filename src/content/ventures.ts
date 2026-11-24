@@ -187,7 +187,7 @@ export const ventures: Venture[] = [
     "slug": "ec-agritech-academy",
     "name": "Ec Agritech Academy",
     "summary": "EC AgriTech, sera ve topraksız tarımda sulama ve gübrelemeyi sensör verileri ve yapay zeka ile optimize ederek kaynak kullanımını azaltan akıllı otomasyon ve karar destek platformu geliştirir.",
-    "website": "https://www.ecagritech.com/",
+    "website": "https://ecagri.tech/",
     "focus": [
       "İklim"
     ],
@@ -380,7 +380,7 @@ export const ventures: Venture[] = [
     "logo": {
       "src": "/ventures/iltema-logo.webp",
       "width": 960,
-      "height": 189
+      "height": 1050
     },
     "founders": [
       {
@@ -534,7 +534,7 @@ export const ventures: Venture[] = [
   {
     "slug": "montek-teknoloji",
     "name": "Montek Teknoloji",
-    "summary": "Aktif karbon ve kitosan modifiyeli hidrojel yara örtüsü geliştirerek enfeksiyonu azaltan, iyileşmeyi hızlandıran ve ithal yara bakım ürünlerine yerli alternatif sunar.",
+    "summary": "Aktif karbon ve antibiyotik entegreli hidrojel tabanlı yara örtüsüyle nemli iyileşme ortamını, koku kontrolünü ve antimikrobiyal etkiyi tek üründe birleştirerek ithal yara bakım ürünlerine yerli bir alternatif sunar.",
     "website": "https://www.montek.com.tr",
     "focus": [
       "Sağlık"
@@ -552,9 +552,9 @@ export const ventures: Venture[] = [
         "photo": "/ventures/montek-teknoloji-founder-1.webp"
       },
       {
-        "name": "Mehmet Seha Tanrıkulu",
-        "role": "Business Development & Strategy",
-        "linkedin": "https://www.linkedin.com/in/msehatanrikulu/",
+        "name": "Miray Tümer",
+        "role": "İş Geliştirme",
+        "linkedin": "https://www.linkedin.com/in/miray-t%C3%BCmer-855a61336/",
         "photo": "/ventures/montek-teknoloji-founder-2.webp"
       }
     ]
@@ -759,6 +759,12 @@ export const ventures: Venture[] = [
         "role": "Kurucu",
         "linkedin": "https://www.linkedin.com/in/ahmet-uysal/",
         "photo": "/ventures/teachfluence-founder-1.webp"
+      },
+      {
+        "name": "Melike Koçak Sarak",
+        "role": "Head of Marketing",
+        "linkedin": null,
+        "photo": "/ventures/teachfluence-founder-2.webp"
       }
     ]
   },
